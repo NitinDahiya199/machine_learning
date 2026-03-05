@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f2b4b">
+    <title>ML Roadmap · Web dev to job-ready</title>
+    <style>
+        /* ===== GLOBAL STYLES (in‑document CSS, as requested) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: #f8fafc;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #0f172a;
+            padding: 2rem 1rem;
+        }
+
+        .roadmap-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            padding: 2.5rem 2.8rem;
+        }
+
+        /* headings */
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #0f2b4b, #1e4b6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+            border-left: 8px solid #2563eb;
+            padding-left: 1.5rem;
+        }
+
+        .subhead {
+            font-size: 1.3rem;
+            color: #334155;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 650;
+            margin-top: 2.8rem;
+            margin-bottom: 1.2rem;
+            background: #f1f5f9;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px 20px 20px 60px;
+            color: #0c4a6e;
+            border-left: 8px solid #3b82f6;
+        }
+
+        h3 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h3:before {
+            content: "▹";
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.8rem 0 0.8rem;
+            color: #2d3c5e;
+            border-bottom: 2px dotted #cbd5e1;
+            padding-bottom: 0.25rem;
+        }
+
+        h5 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 1.4rem 0 0.4rem;
+            color: #1e3a5f;
+        }
+
+        /* text elements */
+        p {
+            margin-bottom: 1.2rem;
+            color: #1e293b;
+        }
+
+        ul, ol {
+            margin: 1rem 0 1.5rem 1.8rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        li > ul, li > ol {
+            margin-top: 0.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* inline code */
+        code:not(pre code) {
+            background: #eef2ff;
+            color: #1e40af;
+            padding: 0.2rem 0.4rem;
+            border-radius: 6px;
+            font-family: 'Fira Code', 'JetBrains Mono', monospace;
+            font-size: 0.9em;
+            border: 1px solid #c7d2fe;
+        }
+
+        /* code blocks */
+        pre {
+            background: #0b1120;
+            color: #e2e8f0;
+            padding: 1.4rem;
+            border-radius: 18px;
+            overflow-x: auto;
+            margin: 1.8rem 0;
+            border: 1px solid #334155;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        pre code {
+            font-family: 'Fira Code', 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            border: none;
+            word-break: normal;
+            overflow-wrap: normal;
+        }
+        pre {
+            word-break: break-word;
+        }
+
+        /* phase / project cards */
+        .phase-block {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 0.5rem 1.8rem 1.8rem 1.8rem;
+            margin: 2.2rem 0;
+            border: 1px solid #e9eef3;
+            box-shadow: 0 6px 14px rgba(0,27,55,0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e3a8a;
+            font-weight: 600;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            border: 1px solid #bfdbfe;
+            margin-right: 0.5rem;
+        }
+
+        .checklist {
+            background: #f8f2f0;
+            border-radius: 28px;
+            padding: 2rem 2.5rem;
+            margin: 2.5rem 0 1rem;
+            border-left: 6px solid #f97316;
+        }
+
+        .checklist ul {
+            columns: 2;
+            column-gap: 3rem;
+            list-style-type: square;
+        }
+
+        .checklist li {
+            break-inside: avoid;
+            margin-bottom: 0.6rem;
+        }
+
+        /* resource / timeline table */
+        .timeline-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            background: #e6f0fa;
+            padding: 1.5rem;
+            border-radius: 24px;
+            font-weight: 500;
+            margin: 2rem 0;
+        }
+        .timeline-item {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        hr {
+            border: none;
+            border-top: 3px solid #cbd5e1;
+            margin: 2.8rem 0;
+        }
+
+        /* small adjustments */
+        .note {
+            background: #fef9c3;
+            border-radius: 18px;
+            padding: 1.2rem 2rem;
+            border-left: 6px solid #eab308;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Progress bar for checklist */
+        .checklist-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+        .checklist-progress-text {
+            font-weight: 600;
+            color: #b45309;
+        }
+        .checklist-progress-bar {
+            flex: 1;
+            min-width: 120px;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .checklist-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f97316, #ea580c);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        .btn-check-again {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(145deg, #ea580c, #c2410c);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn-check-again:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+        }
+        .btn-check-again:active {
+            transform: translateY(0);
+        }
+        .checklist ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        .checklist li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            cursor: pointer;
+            border-radius: 8px;
+            padding-left: 0.5rem;
+            margin-left: -0.5rem;
+        }
+        .checklist li:hover {
+            background: rgba(249, 115, 22, 0.08);
+        }
+        .checklist input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            min-width: 1.25rem;
+            accent-color: #f97316;
+            cursor: pointer;
+        }
+        .checklist li.checked {
+            opacity: 0.75;
+        }
+        .checklist li.checked .checklist-label {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        /* Back to top */
+        .back-to-top {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e40af;
+            background: #dbeafe;
+            border-radius: 10px;
+            text-decoration: none;
+            border: 1px solid #bfdbfe;
+            transition: background 0.2s, color 0.2s;
+        }
+        .back-to-top:hover { background: #bfdbfe; color: #1e3a8a; }
+
+        /* Skip link (a11y) */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0.5rem;
+            z-index: 100;
+            padding: 0.75rem 1.25rem;
+            background: #2563eb;
+            color: #fff;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: left 0.2s ease;
+        }
+        .skip-link:focus {
+            left: 1rem;
+        }
+
+        /* ===== MOBILE & RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .roadmap-container { padding: 2rem 1.75rem; }
+            h1 { font-size: 2.2rem; padding-left: 1rem; }
+            h2 { font-size: 1.75rem; padding: 0.65rem 1.25rem; }
+            h3 { font-size: 1.5rem; }
+            .timeline-table { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 700px) {
+            body { padding: 1rem 0.75rem; }
+            .roadmap-container {
+                padding: 1.5rem 1.25rem;
+                border-radius: 1.5rem;
+            }
+            h1 {
+                font-size: 1.85rem;
+                padding-left: 1rem;
+                border-left-width: 6px;
+            }
+            h1 br { display: none; }
+            .subhead { font-size: 1.1rem; margin-bottom: 1.75rem; }
+            h2 {
+                font-size: 1.5rem;
+                padding: 0.6rem 1rem;
+                border-radius: 24px 12px 12px 24px;
+            }
+            h3 {
+                font-size: 1.35rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+            h3:before { font-size: 1.5rem; }
+            .badge { margin-top: 0.25rem; margin-right: 0; }
+            h4 { font-size: 1.15rem; }
+            h5 { font-size: 1.05rem; }
+            p, li { font-size: 0.98rem; }
+            .checklist ul { columns: 1; column-gap: 0; }
+            .checklist { padding: 1.5rem 1.25rem; margin: 1.5rem 0; }
+            .timeline-table {
+                grid-template-columns: 1fr;
+                padding: 1.25rem;
+                gap: 0.75rem;
+            }
+            .timeline-item { padding: 1rem; font-size: 0.95rem; }
+            .phase-block {
+                padding: 0.5rem 1rem 1.5rem 1rem;
+                margin: 1.5rem 0;
+                border-radius: 20px;
+            }
+            pre {
+                padding: 1rem;
+                border-radius: 12px;
+                font-size: 0.8rem;
+                margin: 1.25rem 0;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            pre code { font-size: 0.8rem; }
+            code:not(pre code) { font-size: 0.82em; padding: 0.15rem 0.35rem; }
+            .note { padding: 1rem 1.25rem; border-radius: 12px; }
+            .checklist-progress { flex-direction: column; align-items: stretch; }
+            .btn-check-again { align-self: flex-start; }
+            .back-to-top { padding: 0.75rem 1.5rem; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 0.75rem 0.5rem; }
+            .roadmap-container { padding: 1.25rem 1rem; }
+            h1 { font-size: 1.6rem; padding-left: 0.75rem; }
+            .subhead { font-size: 1rem; }
+            h2 { font-size: 1.35rem; padding: 0.5rem 0.75rem; }
+            h3 { font-size: 1.2rem; }
+            h4 { font-size: 1.05rem; }
+            ul, ol { margin-left: 1.25rem; }
+            .checklist ul { margin-left: 0; }
+            .checklist li { padding: 0.6rem 0; }
+            .checklist input[type="checkbox"] { width: 1.1rem; height: 1.1rem; min-width: 1.1rem; }
+        }
+        /* Touch targets: ensure minimum 44px for tap */
+        @media (pointer: coarse) {
+            .btn-check-again { min-height: 44px; padding: 0.75rem 1.5rem; }
+            .checklist input[type="checkbox"] { width: 1.5rem; height: 1.5rem; min-width: 1.5rem; }
+            .checklist li { min-height: 44px; padding: 0.5rem 0; }
+        }
+    </style>
+</head>
+<body id="top">
+    <a href="#checklist" class="skip-link">Skip to checklist</a>
+    <div class="roadmap-container">
+        <h1>🧠 Machine Learning Roadmap <br>for Web Developers — Job-Ready Edition</h1>
+        <div class="subhead">A complete, in‑depth path from zero to job‑ready ML engineer. Includes every topic, full‑scope projects, and how to get hired. Plain, easy words.</div>
+
+        <!-- PART 1 -->
+        <h2>📚 Part 1: Foundations</h2>
+
+        <!-- Phase 1 -->
+        <div class="phase-block">
+            <h3>Phase 1: Get Comfortable <span class="badge">2–3 weeks</span></h3>
+            <h4>1.1 Why ML? What does it actually do?</h4>
+            <p><strong>ML</strong> = programs that <strong>learn from data</strong> instead of you writing every rule. You give examples, computer finds patterns, then guesses on new data.</p>
+            <p><strong>Three main types</strong> (job interviews ask this):</p>
+            <ul>
+                <li><strong>Supervised</strong>: You have labels (e.g. "this email is spam"). Model learns input → label. Used for prediction/classification.</li>
+                <li><strong>Unsupervised</strong>: No labels. Model finds structure (clusters). Used for segmentation, anomaly detection.</li>
+                <li><strong>Reinforcement</strong>: Agent takes actions, gets rewards. Focus on supervised first.</li>
+            </ul>
+            <p>You already know: data, APIs, logic. ML = <strong>data + patterns = predictions</strong>. Same pipeline thinking as web dev.</p>
+
+            <h4>1.2 Math you need (in easy words)</h4>
+            <ul>
+                <li><strong>Algebra</strong>: Variables, equations, functions.</li>
+                <li><strong>Graphs</strong>: x‑axis, y‑axis, plotting.</li>
+                <li><strong>Statistics basics</strong>: mean, median, mode, variance, std deviation, normal distribution, correlation (not causation).</li>
+                <li><strong>Gradient (idea only)</strong>: which direction to change numbers to improve the model.</li>
+                <li><strong>When to go deeper</strong>: after first projects revisit gradient descent & loss functions.</li>
+            </ul>
+
+            <h4>1.3 Python (enough for ML)</h4>
+            <ul>
+                <li>Variables, types, lists <code>[]</code>, dicts <code>{}</code>.</li>
+                <li>Loops: <code>for x in list:</code>, <code>for i in range(n):</code></li>
+                <li>Functions: <code>def name(args):</code> and <code>return</code>.</li>
+                <li>List comprehensions: <code>[x*2 for x in list]</code></li>
+                <li>Libraries: import, use functions, read docs.</li>
+                <li>Virtual environments: <code>python -m venv venv</code>; activate.</li>
+            </ul>
+            <p><strong>Practice</strong>: Write a script that reads a CSV (Python’s <code>csv</code> module), loops, prints a column. Then same with Pandas.</p>
+
+            <h4>1.4 Set up your tools</h4>
+            <ul>
+                <li>Python 3.8+ (3.10/3.11 fine).</li>
+                <li>Jupyter: notebooks in browser.</li>
+                <li>VS Code + Python extension, or PyCharm.</li>
+                <li>Install core stack: <code>pip install jupyter pandas numpy matplotlib seaborn scikit-learn</code></li>
+                <li>Git: one repo per project, <code>.gitignore</code> for <code>venv/</code>, <code>__pycache__/</code>, large data.</li>
+            </ul>
+
+            <h4>1.5 First run</h4>
+            <ul>
+                <li>Create folder, venv, install packages.</li>
+                <li>Jupyter: <code>jupyter notebook</code> → new notebook → import pandas, numpy; load CSV (Iris/Titanic); <code>df.head()</code>, <code>df.describe()</code>.</li>
+            </ul>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase-block">
+            <h3>Phase 2: Understand Data <span class="badge">3–4 weeks</span></h3>
+            <h4>2.1 Pandas in depth</h4>
+            <ul>
+                <li>Series, DataFrame.</li>
+                <li>Must‑know: <code>read_csv</code>, <code>head</code>, <code>shape</code>, <code>dtypes</code>, <code>info</code>, <code>describe</code>.</li>
+                <li>Selecting: <code>df['col']</code>, <code>df.loc[]</code>, <code>df.iloc[]</code>.</li>
+                <li>Filtering, <code>groupby</code>, <code>value_counts</code>, <code>sort_values</code>.</li>
+                <li>New columns, missing: <code>isna</code>, <code>fillna</code>, <code>dropna</code>.</li>
+                <li>Merge: <code>pd.merge(df1, df2, on='key')</code> (like SQL JOIN).</li>
+            </ul>
+
+            <h4>2.2 NumPy in depth</h4>
+            <ul>
+                <li>Array = grid of numbers, same type.</li>
+                <li>Must‑know: <code>np.array()</code>, <code>shape</code>, <code>reshape</code>, <code>np.mean</code>, <code>np.std</code>, indexing <code>arr[i,j]</code>, slicing.</li>
+            </ul>
+
+            <h4>2.3 Exploratory Data Analysis (EDA)</h4>
+            <ul>
+                <li><strong>Univariate</strong>: histograms, box plots, bar charts.</li>
+                <li><strong>Bivariate</strong>: scatter, correlation matrix + heatmap, cross‑tab.</li>
+                <li><strong>Missing data</strong>: <code>isna().sum()</code>, missingno, decide impute or drop.</li>
+                <li><strong>Outliers</strong>: box plot or z‑score, document choice.</li>
+                <li>Document findings in markdown (portfolio).</li>
+            </ul>
+
+            <h4>2.4 Data cleaning (production‑style)</h4>
+            <ul>
+                <li>Duplicates: <code>duplicated()</code>, <code>drop_duplicates()</code>.</li>
+                <li>Types: <code>astype()</code>, <code>pd.to_datetime()</code>.</li>
+                <li>Categorical encoding: label vs one‑hot (<code>pd.get_dummies</code> / sklearn).</li>
+                <li>Scaling: StandardScaler, MinMaxScaler — fit on train, transform both.</li>
+                <li>Pipelines (concept).</li>
+            </ul>
+            <h4>2.5 What is "good" data for ML?</h4>
+            <p>Features (X), target (y), quality: enough rows, relevant, not too many missing, target balanced. Beware of leakage.</p>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase-block">
+            <h3>Phase 3: Your First ML <span class="badge">3–4 weeks</span></h3>
+            <h4>3.1 Training and predicting (clear mental model)</h4>
+            <p>Training: algorithm sees (X,y) and adjusts parameters. Predicting: new X → predicted y. Train/test split (80/20).</p>
+            <h4>3.2 Linear Regression in depth</h4>
+            <ul>
+                <li>Goal: predict continuous number.</li>
+                <li>Idea: <code>y ≈ w0 + w1*x1 + ...</code></li>
+                <li>In code: <code>from sklearn.linear_model import LinearRegression</code> → fit/predict.</li>
+                <li>Metrics: MSE, RMSE, MAE, R².</li>
+            </ul>
+            <h4>3.3 Logistic Regression in depth</h4>
+            <ul>
+                <li>Goal: binary category.</li>
+                <li>Idea: linear combination → sigmoid → probability.</li>
+                <li>Metrics: accuracy, precision, recall, F1, ROC‑AUC, confusion matrix.</li>
+            </ul>
+            <h4>3.4 Train/test split and evaluation</h4>
+            <pre><code>from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)</code></pre>
+            <h4>3.5 Overfitting and underfitting</h4>
+            <p>Overfitting: high train acc, low test acc. Underfitting: low both. Fixes: more data, fewer features, regularization.</p>
+            <h4>3.6 Cross‑validation</h4>
+            <p><code>cross_val_score(model, X, y, cv=5, scoring='accuracy')</code></p>
+        </div>
+
+        <!-- Phase 4 -->
+        <div class="phase-block">
+            <h3>Phase 4: More Algorithms & Solid Practice <span class="badge">4–5 weeks</span></h3>
+            <h4>4.1 Decision Trees</h4>
+            <p>Rules, overfit easily. <code>DecisionTreeClassifier</code>, parameters <code>max_depth</code>, <code>min_samples_leaf</code>. Visualize with <code>plot_tree</code>.</p>
+            <h4>4.2 Random Forest</h4>
+            <p>Ensemble of trees, less overfitting, feature importance.</p>
+            <h4>4.3 Gradient Boosting (XGBoost / LightGBM)</h4>
+            <p><code>pip install xgboost</code> → <code>XGBClassifier</code>, often wins Kaggle.</p>
+            <h4>4.4 k‑Nearest Neighbors</h4>
+            <p>Slow for large data, needs scaling.</p>
+            <h4>4.5 SVM (concept)</h4>
+            <p>Find max‑margin boundary, kernel trick.</p>
+            <h4>4.6 Hyperparameter tuning</h4>
+            <p><code>GridSearchCV</code>, <code>RandomizedSearchCV</code>.</p>
+            <h4>4.7 Handling imbalanced data</h4>
+            <p>Precision‑recall, class_weight, SMOTE, threshold tuning.</p>
+            <h4>4.8 Feature engineering</h4>
+            <p>Ratios, bins, interactions, date parts, text with TF‑IDF.</p>
+        </div>
+
+        <!-- Phase 5 -->
+        <div class="phase-block">
+            <h3>Phase 5: Neural Networks & Deep Learning <span class="badge">5–8 weeks</span></h3>
+            <h4>5.1 When to use neural nets</h4>
+            <p>Images, text, speech, or huge tabular. Otherwise start with XGBoost.</p>
+            <h4>5.2 Neural network basics</h4>
+            <p>Neuron, layer, activation (ReLU, sigmoid), loss, optimizer, epoch, batch.</p>
+            <h4>5.3 Framework: TensorFlow/Keras or PyTorch</h4>
+            <p>Keras quick start: <code>pip install tensorflow</code></p>
+            <h4>5.4 First neural network (tabular)</h4>
+            <pre><code>model = Sequential([
+    Dense(64, activation='relu'),
+    Dense(32, activation='relu'),
+    Dense(1)  # regression
+])
+model.compile(optimizer='adam', loss='mse')</code></pre>
+            <h4>5.5 Computer vision: CNNs</h4>
+            <p>Conv2D, pooling, transfer learning (MobileNetV2).</p>
+            <h4>5.6 NLP: from TF‑IDF to Transformers</h4>
+            <p>Tokenization, embeddings, Hugging Face transformers.</p>
+            <h4>5.7 Saving and loading models</h4>
+            <p><code>model.save('model.keras')</code> / <code>torch.save</code></p>
+        </div>
+
+        <!-- Phase 6 -->
+        <div class="phase-block">
+            <h3>Phase 6: Production & MLOps Basics <span class="badge">3–4 weeks</span></h3>
+            <h4>6.1 End‑to‑end pipeline</h4>
+            <p>Ingest → clean → feature eng → train → evaluate → save → serve.</p>
+            <h4>6.2 Model serialization</h4>
+            <p><code>joblib.dump(model, 'model.joblib')</code></p>
+            <h4>6.3 API to serve the model</h4>
+            <p>Flask or FastAPI: load model, define <code>/predict</code>, return JSON.</p>
+            <h4>6.4 Deployment options</h4>
+            <p>Docker, cloud (AWS Lambda, GCP Run), CI/CD.</p>
+            <h4>6.5 Reproducibility</h4>
+            <p><code>requirements.txt</code>, random seeds.</p>
+            <h4>6.6 Monitoring & ethics</h4>
+            <p>Logging, drift detection, bias, explainability (SHAP).</p>
+        </div>
+
+        <hr>
+
+        <!-- PART 2: PROJECTS -->
+        <h2>⚙️ Part 2: Projects (Do All — Job Portfolio)</h2>
+        <div class="phase-block">
+            <h3>Project 1: Tabular Regression — House Price Prediction <span class="badge">2–3 weeks</span></h3>
+            <p>Kaggle House Prices / California Housing. EDA, models (Linear, RF, XGB), API with FastAPI, simple frontend.</p>
+        </div>
+        <div class="phase-block">
+            <h3>Project 2: Tabular Classification — Customer Churn <span class="badge">2–3 weeks</span></h3>
+            <p>Telco Churn / Credit Fraud. Handle imbalance, SHAP, business insights.</p>
+        </div>
+        <div class="phase-block">
+            <h3>Project 3: NLP — Sentiment or Spam <span class="badge">2–3 weeks</span></h3>
+            <p>TF‑IDF + Logistic Regression; optional fine‑tune DistilBERT.</p>
+        </div>
+        <div class="phase-block">
+            <h3>Project 4: Computer Vision — Image Classification <span class="badge">3–4 weeks</span></h3>
+            <p>Cats vs Dogs, transfer learning with MobileNetV2, image upload API.</p>
+        </div>
+        <div class="phase-block">
+            <h3>Project 5: Full‑stack ML App <span class="badge">3–4 weeks</span></h3>
+            <p>Frontend (React/HTML) + FastAPI + model, Docker, deploy on Railway.</p>
+        </div>
+        <div class="phase-block">
+            <h3>Project 6: Kaggle or End‑to‑End Pipeline <span class="badge">2–3 weeks</span></h3>
+            <p>Kaggle competition (top X%) or config‑driven pipeline with unit tests.</p>
+        </div>
+
+        <hr>
+
+        <!-- PART 3: JOB READY -->
+        <h2>🎯 Part 3: Job‑Ready (Resume, Portfolio, Interviews)</h2>
+        <h3>Resume and LinkedIn</h3>
+        <p>Title: Machine Learning Engineer · Summary: web dev transitioning… · Skills: Python, scikit‑learn, TensorFlow, Docker, FastAPI · Projects with links.</p>
+        <h3>Portfolio (GitHub + optional site)</h3>
+        <p>One repo per project, clear README, code quality (PEP 8).</p>
+        <h3>What employers ask (interviews)</h3>
+        <ul>
+            <li>Concepts: overfitting, bias‑variance, precision vs recall.</li>
+            <li>Coding: Pandas groupby/merge, sklearn pipeline.</li>
+            <li>System design: serving at scale, monitoring.</li>
+            <li>Walk me through a project (STAR method).</li>
+        </ul>
+
+        <!-- TIMELINE -->
+        <div class="timeline-table">
+            <div class="timeline-item"><strong>Phase 1</strong><br>2–3 w</div>
+            <div class="timeline-item"><strong>Phase 2</strong><br>3–4 w</div>
+            <div class="timeline-item"><strong>Phase 3</strong><br>3–4 w</div>
+            <div class="timeline-item"><strong>Phase 4</strong><br>4–5 w</div>
+            <div class="timeline-item"><strong>Phase 5</strong><br>5–8 w</div>
+            <div class="timeline-item"><strong>Phase 6</strong><br>3–4 w</div>
+            <div class="timeline-item"><strong>Projects</strong><br>12–16 w (overlap)</div>
+            <div class="timeline-item"><strong>Total</strong><br>6–9 months</div>
+            <div class="timeline-item"><strong>Job‑ready</strong><br>⭐</div>
+        </div>
+
+        <!-- RESOURCES -->
+        <h3>Resources (no gaps)</h3>
+        <ul>
+            <li>Courses: Andrew Ng ML, Fast.ai, ML Zoomcamp.</li>
+            <li>Book: "Hands‑On Machine Learning" (Géron).</li>
+            <li>Practice: Kaggle, UCI, Hugging Face.</li>
+            <li>Interview: "Ace the Data Science Interview", LeetCode easy/medium.</li>
+        </ul>
+
+        <!-- CHECKLIST (interactive) -->
+        <div class="checklist" id="checklist">
+            <h4 style="margin-top:0; border-bottom: none; color: #b45309;">✅ Quick reference: topics you must know (checklist)</h4>
+            <div class="checklist-progress">
+                <span class="checklist-progress-text" id="progress-text">0/19 completed</span>
+                <div class="checklist-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="19">
+                    <div class="checklist-progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+                <button type="button" class="btn-check-again" id="btn-check-again" aria-label="Reset checklist and check again">🔄 Check again</button>
+            </div>
+            <ul id="checklist-ul">
+                <li><input type="checkbox" id="c1" aria-label="Python basics + venv + Git"><span class="checklist-label">Python basics + venv + Git</span></li>
+                <li><input type="checkbox" id="c2" aria-label="Pandas load filter groupby merge"><span class="checklist-label">Pandas: load, filter, groupby, merge</span></li>
+                <li><input type="checkbox" id="c3" aria-label="EDA hist corr missing outliers"><span class="checklist-label">EDA: hist, corr, missing, outliers</span></li>
+                <li><input type="checkbox" id="c4" aria-label="Train test split no leakage"><span class="checklist-label">Train/test split, no leakage</span></li>
+                <li><input type="checkbox" id="c5" aria-label="Linear Logistic Regression"><span class="checklist-label">Linear/Logistic Regression</span></li>
+                <li><input type="checkbox" id="c6" aria-label="Metrics MSE R2 accuracy precision recall F1 AUC"><span class="checklist-label">Metrics: MSE, R², accuracy, precision, recall, F1, AUC</span></li>
+                <li><input type="checkbox" id="c7" aria-label="Overfitting CV GridSearch"><span class="checklist-label">Overfitting, CV, GridSearch</span></li>
+                <li><input type="checkbox" id="c8" aria-label="Decision Tree RF XGBoost"><span class="checklist-label">Decision Tree, RF, XGBoost</span></li>
+                <li><input type="checkbox" id="c9" aria-label="Imbalanced data handling"><span class="checklist-label">Imbalanced data handling</span></li>
+                <li><input type="checkbox" id="c10" aria-label="Feature engineering and encoding"><span class="checklist-label">Feature engineering & encoding</span></li>
+                <li><input type="checkbox" id="c11" aria-label="Neural nets basics and one CNN"><span class="checklist-label">Neural nets basics + one CNN</span></li>
+                <li><input type="checkbox" id="c12" aria-label="Transfer learning"><span class="checklist-label">Transfer learning</span></li>
+                <li><input type="checkbox" id="c13" aria-label="Text TF-IDF transformers"><span class="checklist-label">Text: TF‑IDF, transformers (load/fine‑tune)</span></li>
+                <li><input type="checkbox" id="c14" aria-label="Save load models"><span class="checklist-label">Save/load models</span></li>
+                <li><input type="checkbox" id="c15" aria-label="REST API Flask FastAPI"><span class="checklist-label">REST API (Flask/FastAPI)</span></li>
+                <li><input type="checkbox" id="c16" aria-label="Docker and one deployment"><span class="checklist-label">Docker + one deployment</span></li>
+                <li><input type="checkbox" id="c17" aria-label="Reproducibility requirements seeds"><span class="checklist-label">Reproducibility: requirements, seeds</span></li>
+                <li><input type="checkbox" id="c18" aria-label="Ethics bias awareness"><span class="checklist-label">Ethics: bias awareness</span></li>
+                <li><input type="checkbox" id="c19" aria-label="Resume and 3-4 projects and interview prep"><span class="checklist-label">Resume + 3‑4 projects + interview prep</span></li>
+            </ul>
+        </div>
+
+        <!-- FOOTNOTE -->
+        <div class="note">
+            <p style="margin-bottom:0;"><strong>You’re set.</strong> Start with Phase 1, do Project 1 after Phase 3, and keep building. Nothing is left out; follow this and you’ll be job‑ready. Good luck.</p>
+        </div>
+
+        <p style="text-align: center;"><a href="#top" class="back-to-top">↑ Back to top</a></p>
+
+    </div> <!-- end container -->
+
+    <script>
+        (function () {
+            var STORAGE_KEY = 'ml-roadmap-checklist';
+            var total = 19;
+            var ids = ['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12','c13','c14','c15','c16','c17','c18','c19'];
+            var progressText = document.getElementById('progress-text');
+            var progressFill = document.getElementById('progress-fill');
+            var progressBar = document.querySelector('.checklist-progress-bar');
+            var btnCheckAgain = document.getElementById('btn-check-again');
+
+            function load() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        var saved = JSON.parse(raw);
+                        ids.forEach(function (id, i) {
+                            var el = document.getElementById(id);
+                            if (el && saved[id]) { el.checked = true; }
+                        });
+                    }
+                } catch (e) {}
+                updateProgress();
+                updateListStyles();
+            }
+
+            function save() {
+                var o = {};
+                ids.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) o[id] = el.checked;
+                });
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(o)); } catch (e) {}
+            }
+
+            function updateProgress() {
+                var n = 0;
+                ids.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el && el.checked) n++;
+                });
+                var pct = total ? Math.round((n / total) * 100) : 0;
+                if (progressText) progressText.textContent = n + '/' + total + ' completed';
+                if (progressFill) progressFill.style.width = pct + '%';
+                if (progressBar) progressBar.setAttribute('aria-valuenow', n);
+            }
+
+            function updateListStyles() {
+                ids.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (!el) return;
+                    var li = el.closest('li');
+                    if (li) {
+                        if (el.checked) li.classList.add('checked'); else li.classList.remove('checked');
+                    }
+                });
+            }
+
+            function checkAgain() {
+                ids.forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.checked = false;
+                });
+                save();
+                updateProgress();
+                updateListStyles();
+                if (btnCheckAgain) btnCheckAgain.focus();
+            }
+
+            ids.forEach(function (id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('change', function () {
+                    var li = this.closest('li');
+                    if (li) {
+                        if (this.checked) li.classList.add('checked'); else li.classList.remove('checked');
+                    }
+                    save();
+                    updateProgress();
+                });
+                var li = el.closest('li');
+                if (li) {
+                    li.addEventListener('click', function (e) {
+                        if (e.target.tagName === 'INPUT') return;
+                        el.checked = !el.checked;
+                        if (el.checked) li.classList.add('checked'); else li.classList.remove('checked');
+                        save();
+                        updateProgress();
+                    });
+                }
+            });
+
+            if (btnCheckAgain) btnCheckAgain.addEventListener('click', checkAgain);
+            load();
+        })();
+    </script>
+</body>
+</html>
